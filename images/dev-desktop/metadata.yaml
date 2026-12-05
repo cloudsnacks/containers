@@ -1,7 +1,7 @@
 ---
 name: dev-desktop
 description: Arch Linux dev workstation with Hyprland streamed over Sunshine/Moonlight
-version: 1.2.0
+version: 1.2.1
 # The SBOM of this image exceeds BuildKit's 40 MiB attestation file limit.
 sbom: false
 platforms:

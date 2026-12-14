@@ -1,0 +1,13 @@
+---
+name: file-credential-provider
+description: Kubelet image credential provider that answers with a username and password read from files
+version: 1.0.0
+platforms:
+  - linux/amd64
+  - linux/arm64
+test: >-
+  d="$(mktemp -d)" && printf robot > "$d/username" && printf secret > "$d/password"
+  && echo '{"apiVersion":"credentialprovider.kubelet.k8s.io/v1","kind":"CredentialProviderRequest","image":"ghcr.io/example/app"}'
+  | file-credential-provider --credentials-dir "$d" --match ghcr.io/example/ | grep -q '"password":"secret"'
+  && file-credential-provider install "$d" && test -x "$d/file-credential-provider"
+  && test "$(id -u)" = 1001

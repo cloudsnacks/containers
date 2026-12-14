@@ -13,6 +13,7 @@ Public container images for cloud work, built multi-arch and rootless with secur
 | `ghcr.io/cloudsnacks/comfyui` | ComfyUI with CUDA-enabled PyTorch for GPU image and video generation workflows (`linux/amd64` only, needs an NVIDIA GPU) |
 | `ghcr.io/cloudsnacks/dev-desktop` | Arch Linux dev workstation with Hyprland streamed over [Sunshine](https://github.com/LizardByte/Sunshine)/Moonlight, cloud tooling, and AI coding agents (`linux/amd64` only, needs `/dev/dri`) |
 | `ghcr.io/cloudsnacks/excalidraw-mcp` | Excalidraw MCP server rendering hand-drawn diagrams as an interactive MCP App |
+| `ghcr.io/cloudsnacks/file-credential-provider` | Kubelet image credential provider that answers with a username and password read from files (a mounted Secret), for registries that only take static credentials. `file-credential-provider install DIR` copies it into a provider directory from an init container |
 | `ghcr.io/cloudsnacks/infisical-mcp` | Infisical MCP server (secrets management over MCP) |
 | `ghcr.io/cloudsnacks/kubectl` | Rootless kubectl CLI |
 | `ghcr.io/cloudsnacks/litellm` | LiteLLM proxy (non_root), our canonical build with mlflow added for the built-in mlflow logging callback |
@@ -68,6 +69,32 @@ docker run --rm \
   -e AGENT_PROFILE=reviewer \
   -e AGENT_PROMPT="Summarise the CI workflow" \
   ghcr.io/cloudsnacks/claude-code:latest
+```
+
+### file-credential-provider
+
+Speaks the kubelet's image credential provider protocol (`credentialprovider.kubelet.k8s.io/v1`): a request on stdin, a response on stdout. It answers only for images under `--match`, with the contents of the files `username` and `password` in `--credentials-dir`, read again on every request so a rotated Secret takes effect without a restart.
+
+| Flag | Effect |
+|---|---|
+| `--credentials-dir` | Directory holding `username` and `password` (required) |
+| `--match` | Image prefix the credentials are for, such as `ghcr.io/example/`; also the auth key returned (required) |
+| `--cache-duration` | How long the caller may cache an answer (default `5m`) |
+
+An init container running `file-credential-provider install /provider-bin` copies the binary into a shared volume. The provider config then names it:
+
+```yaml
+apiVersion: kubelet.config.k8s.io/v1
+kind: CredentialProviderConfig
+providers:
+  - name: file-credential-provider
+    apiVersion: credentialprovider.kubelet.k8s.io/v1
+    matchImages:
+      - ghcr.io/example/
+    defaultCacheDuration: 5m
+    args:
+      - --credentials-dir=/run/registry-credentials
+      - --match=ghcr.io/example/
 ```
 
 ### Verifying provenance

@@ -4,6 +4,7 @@
   "comfyui",
   "dev-desktop",
   "excalidraw-mcp",
+  "file-credential-provider",
   "infisical-mcp",
   "kubectl",
   "litellm",

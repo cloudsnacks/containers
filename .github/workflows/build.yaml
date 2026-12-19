@@ -132,6 +132,8 @@ jobs:
         with:
           context: images/${{ matrix.image }}
           platforms: ${{ matrix.platform }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
           load: true
           tags: local/${{ matrix.image }}:test
           cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.slug }}
@@ -153,6 +155,8 @@ jobs:
         with:
           context: images/${{ matrix.image }}
           platforms: ${{ matrix.platform }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
           labels: |
             org.opencontainers.image.title=${{ matrix.image }}
             org.opencontainers.image.version=${{ matrix.version }}

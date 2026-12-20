@@ -76,8 +76,8 @@
     },
     {
       "version": "1.1.0",
-      "digest": "sha256:e4ab48e8a1c9083e954848e1ded13f7a2fe1548718e479188667d8d00c74901d",
-      "collectedAt": "2026-12-20T08:20:54Z",
+      "digest": "sha256:941b7f114d46223612714507fea1c6f2475a75ab47ef39ca37e9fde251d3539e",
+      "collectedAt": "2026-12-20T08:22:36Z",
       "platforms": {
         "linux/amd64": {
           "digest": "sha256:731d12f19bae89b468a20b357da04ec787f95ffa788a58f5ccb13004ffc04047",

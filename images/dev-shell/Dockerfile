@@ -6,6 +6,8 @@ ARG CLAUDE_CODE_VERSION=2.1.353
 ARG CODEX_VERSION=0.179.0
 # renovate: datasource=npm depName=@google/gemini-cli
 ARG GEMINI_CLI_VERSION=0.74.1
+# renovate: datasource=npm depName=@earendil-works/pi-coding-agent
+ARG PI_VERSION=1.10.0
 # swibrow/dotfiles commit to bake in; bump it to rebuild with newer tools.
 ARG DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06
 
@@ -47,10 +49,12 @@ RUN npm install -g --no-fund --no-audit \
         "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
         "@openai/codex@${CODEX_VERSION}" \
         "@google/gemini-cli@${GEMINI_CLI_VERSION}" \
+        "@earendil-works/pi-coding-agent@${PI_VERSION}" \
     && npm cache clean --force \
     && claude --version \
     && codex --version \
-    && gemini --version
+    && gemini --version \
+    && pi --version
 
 RUN groupadd --gid 1001 dev \
     && useradd --uid 1001 --gid dev --create-home --shell /usr/bin/zsh dev \

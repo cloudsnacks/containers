@@ -17,6 +17,12 @@
   ],
   packageRules: [
     {
+      description: 'Rex has no GitHub releases; its apt feed carries the same versions as the Arch package dev-desktop installs',
+      matchDatasources: ['deb'],
+      matchPackageNames: ['rex'],
+      registryUrls: ['https://pkgs.superlogical.com/rex/apt?suite=stable&components=main&binaryArch=amd64'],
+    },
+    {
       description: 'Group every GitHub Actions update into one PR',
       matchManagers: ['github-actions'],
       groupName: 'github-actions',

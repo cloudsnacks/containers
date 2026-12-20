@@ -13,8 +13,7 @@ ARG GEMINI_CLI_VERSION=0.60.0
 ARG OPENCODE_VERSION=1.18.31
 # renovate: datasource=github-releases depName=herdrdev/herdr extractVersion=^v(?<version>.+)$
 ARG HERDR_VERSION=0.9.5
-# Rex publishes no GitHub releases Renovate can track; bump by hand from
-# https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex.db (pacman version form).
+# renovate: datasource=deb depName=rex
 ARG REX_VERSION=1.0.1
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]

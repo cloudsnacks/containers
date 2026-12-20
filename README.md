@@ -127,7 +127,7 @@ CI builds and tags whatever version the metadata declares — bump it in the sam
 `.github/workflows/build.yaml` builds only images changed in a PR or push:
 
 1. **prepare** — diffs `images/` and emits a build matrix from each image's `metadata.yaml`.
-2. **build** — one job per image per platform, on native runners (`ubuntu-latest` for amd64, `ubuntu-24.04-arm` for arm64) with BuildKit and GitHub Actions layer caching. PRs build and smoke-test locally; pushes to `main` push by digest with SBOM and provenance.
+2. **build** — one job per image per platform, on native runners (`ubuntu-latest` for amd64, `ubuntu-24.04-arm` for arm64) with BuildKit and GitHub Actions layer caching. PRs build and smoke-test locally; pushes to `main` push by digest with SBOM and provenance. Images with `large: true` in their metadata use a registry cache (`buildcache-<platform>` tag, written only by `main`) and zstd layers instead, and need a `test` stage in the Dockerfile, where PRs run the `test` command without exporting the image.
 3. **merge** — stitches the per-arch digests into one manifest list, applies the semver tags, and attests build provenance.
 
 Trigger a manual build of any (or every) image via *Actions → Build → Run workflow*.

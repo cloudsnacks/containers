@@ -1,0 +1,79 @@
+{
+  "name": "dev-shell",
+  "history": [
+    {
+      "version": "1.0.0",
+      "digest": "sha256:25e61b2137db6d50fd8eb264c08b68e6f920c7bca5121af9fac05b526f58e92c",
+      "collectedAt": "2026-12-20T00:21:37Z",
+      "platforms": {
+        "linux/amd64": {
+          "digest": "sha256:b4f064cd81b01870953e899bfe2945f58dbe3599f3797766113286dc632444df",
+          "size": 3454964018,
+          "layers": [
+            {
+              "digest": "sha256:9b7a6195b886333e81c4b606533b61677f5799f0cf4b140c5a43e172ede2fad6",
+              "size": 133524961,
+              "command": "COPY /rootfs/ / # buildkit"
+            },
+            {
+              "digest": "sha256:0408c9c50a738820c26b5a5e2d2e449aa408931f8d4f835ed4039a6d801b1f9a",
+              "size": 8707,
+              "command": "RUN /bin/sh -c ldconfig &&     sed -i '/BUILD_ID/a VERSION_ID=20260913.0.592969' /etc/os-release # buildkit"
+            },
+            {
+              "digest": "sha256:52dcb143c275b0cd32158d1e619e8fd47f300182c8b68e45f80b751b0a2c9245",
+              "size": 1708,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c printf '%s\\n'         'NoExtract = usr/share/doc/*'         'NoExtract = usr/share/man/* !usr/share/man/man1/*'         'NoExtract = usr/share/locale/* !usr/share/locale/en*/*'         'NoExtract = usr/share/i18n/*'         'DisableSandbox'         > /tmp/pacman-opts     && sed -i '/^\\[options\\]/r /tmp/pacman-opts' /etc/pacman.conf     && rm -f /tmp/pacman-opts # buildkit"
+            },
+            {
+              "digest": "sha256:a381f90017d5d6aedc92e6754386de9f589f573cb417d60a56c2280b6138ab93",
+              "size": 331651321,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c pacman -Sy --noconfirm archlinux-keyring     && pacman -Su --noconfirm     && pacman -S --noconfirm --needed         gcc make pkgconf         git git-lfs github-cli openssh         curl wget jq less tree rsync unzip zip which man-db htop         zsh tmux nodejs npm python chezmoi postgresql-libs     && pacman -Scc --noconfirm     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/*     && git --version     && chezmoi --version # buildkit"
+            },
+            {
+              "digest": "sha256:7b9966471b1826822f3c4a02bec53fee27eb2f0c40a8c4fa1567c84fd05f5682",
+              "size": 366363345,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c npm install -g --no-fund --no-audit         --allow-scripts=@anthropic-ai/claude-code         \"@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}\"         \"@openai/codex@${CODEX_VERSION}\"         \"@google/gemini-cli@${GEMINI_CLI_VERSION}\"     && npm cache clean --force     && claude --version     && codex --version     && gemini --version # buildkit"
+            },
+            {
+              "digest": "sha256:fa169f2d8e4338412c3a639bb96a711aa9f25593dd66add74f224b070889d04a",
+              "size": 1797,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c groupadd --gid 1001 dev     && useradd --uid 1001 --gid dev --create-home --shell /usr/bin/zsh dev     && mkdir /workspace     && chown dev:dev /workspace # buildkit"
+            },
+            {
+              "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "size": 32,
+              "command": "WORKDIR /workspace"
+            },
+            {
+              "digest": "sha256:bb3b7b2da4aafbc9cc1c9332187b7a48218d5ee902da8a570b7bcb5c5cb52df1",
+              "size": 72280065,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c curl -fsSL https://mise.run | sh && mise --version # buildkit"
+            },
+            {
+              "digest": "sha256:e6bbe6dd04e98fe6217237c789b5acae24ae912f6e9f1dc8acbf9985310b3401",
+              "size": 441412018,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         python@3.14 uv node@24 go java maven cmake bun@1.3.14     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:42d60d2d98322d4c4dbd3e7bfe3ae0cff7236201505d980ce47d52d6dc7324eb",
+              "size": 494870215,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         awscli aws-sam-cli eksctl gcloud pulumi infracost         opentofu terraform@1.15.8     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:c6f682b660d1604ad5c220c2b7e20f09a832cf685315d423356850e70ba16e94",
+              "size": 241349275,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         kubectl kubectx kubie k9s kind helm kustomize kubebuilder argocd talosctl     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:8417b8dc8d6a48ef73fd59e719faec222b052e792173ad752813cbc292418a8d",
+              "size": 1373500574,
+              "command": "RUN |4 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && chezmoi init         --promptString \"Git email=15628653+swibrow@users.noreply.github.com\"         --promptString \"Git user name=Samuel\"         --promptString \"GPG signing key=\"         --promptString \"Profile (arch, linux-dev, container)=container\"         https://github.com/swibrow/dotfiles.git     && git -C \"$(chezmoi source-path)\" reset --hard \"${DOTFILES_REVISION}\"     && chezmoi apply --force     && test -z \"$(mise ls --global --missing --no-header)\"     && mise exec -- go clean -modcache     && rm -rf ~/.cache ~/.npm # buildkit"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "description": "Terminal-only Arch Linux dev container with dotfiles, a mise toolchain, and AI coding agents"
+}

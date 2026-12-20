@@ -146,6 +146,79 @@
           ]
         }
       }
+    },
+    {
+      "version": "1.1.1",
+      "digest": "sha256:cfa659772f9aa04c032eef930414bcf4273c790bdc3184ebba4128e9f62b7f13",
+      "collectedAt": "2026-12-20T10:01:05Z",
+      "platforms": {
+        "linux/amd64": {
+          "digest": "sha256:f7a6c58fa43ed0a4450ddfbb29d64a7d19f25dfc6a43a10a259d3641b9e66ea2",
+          "size": 3277204016,
+          "layers": [
+            {
+              "digest": "sha256:9b7a6195b886333e81c4b606533b61677f5799f0cf4b140c5a43e172ede2fad6",
+              "size": 133524961,
+              "command": "COPY /rootfs/ / # buildkit"
+            },
+            {
+              "digest": "sha256:0408c9c50a738820c26b5a5e2d2e449aa408931f8d4f835ed4039a6d801b1f9a",
+              "size": 8707,
+              "command": "RUN /bin/sh -c ldconfig &&     sed -i '/BUILD_ID/a VERSION_ID=20260913.0.592969' /etc/os-release # buildkit"
+            },
+            {
+              "digest": "sha256:a8cd4d66794b00eb072382ffe6f50a820a95c6d57beff701f046d18b4ce28ae7",
+              "size": 1816,
+              "command": "RUN /bin/bash -o pipefail -c printf '%s\\n'         'NoExtract = usr/share/doc/*'         'NoExtract = usr/share/man/* !usr/share/man/man1/*'         'NoExtract = usr/share/locale/* !usr/share/locale/en*/*'         'NoExtract = usr/share/i18n/*'         'DisableSandbox'         > /tmp/pacman-opts     && sed -i '/^\\[options\\]/r /tmp/pacman-opts' /etc/pacman.conf     && rm -f /tmp/pacman-opts # buildkit"
+            },
+            {
+              "digest": "sha256:010851642c65e36c4f9244d96c5cc3242e618372ba15f8eb3ff07f1a6977b1bc",
+              "size": 298296157,
+              "command": "RUN /bin/bash -o pipefail -c pacman -Sy --noconfirm archlinux-keyring     && pacman -Su --noconfirm     && pacman -S --noconfirm --needed         gcc make pkgconf         git git-lfs github-cli openssh         curl wget jq less tree rsync unzip zip which man-db htop         zsh tmux nodejs npm python chezmoi postgresql-libs     && pacman -Scc --noconfirm     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/*     && git --version     && chezmoi --version # buildkit"
+            },
+            {
+              "digest": "sha256:490c633c18fe03141c789a4d4c2523edcb470b16e11fabf4ad6f91584e84b527",
+              "size": 1830,
+              "command": "RUN /bin/bash -o pipefail -c groupadd --gid 1001 dev     && useradd --uid 1001 --gid dev --create-home --shell /usr/bin/zsh dev     && mkdir /workspace     && chown dev:dev /workspace # buildkit"
+            },
+            {
+              "digest": "sha256:2c1ce468d9f3d941396801f6e3afc8921466650dd05430fe644cd3537713d27f",
+              "size": 16,
+              "command": "WORKDIR /workspace"
+            },
+            {
+              "digest": "sha256:4e6801d46476e5e79cac127054a144ff0b1936c1be859f2246d1d73712e779cb",
+              "size": 68272108,
+              "command": "RUN /bin/bash -o pipefail -c curl -fsSL https://mise.run | sh && mise --version # buildkit"
+            },
+            {
+              "digest": "sha256:0d16b845f4aef7e467043b3c91fbd27d9df9071bd85cb23f6d5d81b92157d0c2",
+              "size": 412896499,
+              "command": "RUN /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         python@3.14 uv node@24 go java maven cmake bun@1.3.14     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:f8bd48a36b48e755ecad33f6d0c304d34757fbcd7a8981a1e04e2826e93e86b2",
+              "size": 466936833,
+              "command": "RUN /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         awscli aws-sam-cli eksctl gcloud pulumi infracost         opentofu terraform@1.15.8     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:1a89c2c440487810940617e4ae015fc18422a6fe6cfef4fb59f9e7863e722f09",
+              "size": 229421969,
+              "command": "RUN /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && mise install --yes         kubectl kubectx kubie k9s kind helm kustomize kubebuilder argocd talosctl     && rm -rf ~/.cache # buildkit"
+            },
+            {
+              "digest": "sha256:d1ea30f3842c3dc8a25988c1e6c75d66f55ce4cb95f94fd17d60acb8907f1986",
+              "size": 1293184010,
+              "command": "RUN |1 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 /bin/bash -o pipefail -c GITHUB_TOKEN=\"$(cat /run/secrets/github_token 2>/dev/null || true)\"     && export GITHUB_TOKEN     && chezmoi init         --promptString \"Git email=15628653+swibrow@users.noreply.github.com\"         --promptString \"Git user name=Samuel\"         --promptString \"GPG signing key=\"         --promptString \"Profile (arch, linux-dev, container)=container\"         https://github.com/swibrow/dotfiles.git     && git -C \"$(chezmoi source-path)\" reset --hard \"${DOTFILES_REVISION}\"     && chezmoi apply --force     && test -z \"$(mise ls --global --missing --no-header)\"     && mise exec -- go clean -modcache     && rm -rf ~/.cache ~/.npm # buildkit"
+            },
+            {
+              "digest": "sha256:c1f16e0b37d0e80317df154e7ac56216b27acce296927861e686b91faa1865ba",
+              "size": 374659110,
+              "command": "RUN |5 DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06 CLAUDE_CODE_VERSION=2.1.353 CODEX_VERSION=0.179.0 GEMINI_CLI_VERSION=0.74.1 PI_VERSION=1.10.0 /bin/bash -o pipefail -c export PATH=/usr/local/bin:/usr/bin:/bin     && npm install -g --no-fund --no-audit         --allow-scripts=@anthropic-ai/claude-code         \"@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}\"         \"@openai/codex@${CODEX_VERSION}\"         \"@google/gemini-cli@${GEMINI_CLI_VERSION}\"         \"@earendil-works/pi-coding-agent@${PI_VERSION}\"     && npm cache clean --force     && claude --version     && codex --version     && gemini --version     && pi --version # buildkit"
+            }
+          ]
+        }
+      }
     }
   ],
   "description": "Terminal-only Arch Linux dev container with dotfiles, a mise toolchain, and AI coding agents"

@@ -481,6 +481,79 @@
           ]
         }
       }
+    },
+    {
+      "version": "1.2.2",
+      "digest": "sha256:e565baad614dae29a3c10fe5f199fe400510209cc9b8d0ba52c1a5b8ccef913f",
+      "collectedAt": "2026-12-20T09:36:01Z",
+      "platforms": {
+        "linux/amd64": {
+          "digest": "sha256:cc98472eb42a9b3eb3f83d10f6fa6238b65832022a4372a18d93a4b8670d23f7",
+          "size": 2076646076,
+          "layers": [
+            {
+              "digest": "sha256:9b7a6195b886333e81c4b606533b61677f5799f0cf4b140c5a43e172ede2fad6",
+              "size": 133524961,
+              "command": "COPY /rootfs/ / # buildkit"
+            },
+            {
+              "digest": "sha256:0408c9c50a738820c26b5a5e2d2e449aa408931f8d4f835ed4039a6d801b1f9a",
+              "size": 8707,
+              "command": "RUN /bin/sh -c ldconfig &&     sed -i '/BUILD_ID/a VERSION_ID=20260913.0.592969' /etc/os-release # buildkit"
+            },
+            {
+              "digest": "sha256:9d46a9b428e5b9d2579002beb4cbd5052c6a8fec4afc8b1cb4cde17fd9904d82",
+              "size": 1709,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c printf '%s\\n'         'NoExtract = usr/share/doc/*'         'NoExtract = usr/share/man/* !usr/share/man/man1/*'         'NoExtract = usr/share/locale/* !usr/share/locale/en*/*'         'NoExtract = usr/share/i18n/*'         'DisableSandbox'         > /tmp/pacman-opts     && sed -i '/^\\[options\\]/r /tmp/pacman-opts' /etc/pacman.conf     && rm -f /tmp/pacman-opts # buildkit"
+            },
+            {
+              "digest": "sha256:d7d387e744d5d286d6f9724f04289aaffb17c44d704cb76fa85502d53085db98",
+              "size": 1522245236,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c pacman -Sy --noconfirm archlinux-keyring     && pacman -Su --noconfirm     && pacman -S --noconfirm --needed         gcc make pkgconf         git git-lfs github-cli openssh         curl wget jq less tree rsync unzip zip which man-db         ripgrep fd eza bat fzf zoxide starship tmux zsh neovim htop btop         python python-pip uv nodejs npm go rust         kubectl helm k9s kubectx stern opentofu terraform aws-cli-v2 azure-cli         chezmoi         hyprland xdg-desktop-portal xdg-desktop-portal-hyprland xorg-xwayland         foot waybar wofi mako         pipewire pipewire-pulse wireplumber         mesa vulkan-swrast intel-media-driver libva-utils         dbus polkit seatd avahi         ttf-jetbrains-mono-nerd noto-fonts     && pacman -Scc --noconfirm     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/*     && XDG_RUNTIME_DIR=/tmp Hyprland --version     && kubectl version --client     && terraform version     && node --version # buildkit"
+            },
+            {
+              "digest": "sha256:3e491bac47234f69e4d4cc576224c1fadb896590ac19228273af14163e96ac6b",
+              "size": 10520857,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c curl -fsSL -o /tmp/sunshine.pkg.tar.zst         \"https://github.com/LizardByte/Sunshine/releases/download/v${SUNSHINE_VERSION}/sunshine-${SUNSHINE_VERSION}-1-x86_64.pkg.tar.zst\"     && pacman -Sy --noconfirm     && pacman -U --noconfirm /tmp/sunshine.pkg.tar.zst     && rm -f /tmp/sunshine.pkg.tar.zst     && pacman -Scc --noconfirm     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/*     && sunshine --version # buildkit"
+            },
+            {
+              "digest": "sha256:e9f4f9642ea052181396b2e8b068a1357d5468cb31f03fd41ad137cf8032fcf2",
+              "size": 379307445,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c npm install -g --no-fund --no-audit         --allow-scripts=@anthropic-ai/claude-code,opencode-ai         \"@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}\"         \"@openai/codex@${CODEX_VERSION}\"         \"@google/gemini-cli@${GEMINI_CLI_VERSION}\"         \"opencode-ai@${OPENCODE_VERSION}\"     && npm cache clean --force     && claude --version     && codex --version     && gemini --version     && opencode --version # buildkit"
+            },
+            {
+              "digest": "sha256:41774a0a116ee4ca6558c4e3050f474ca0025952d7c06c3f65374395ae7008b9",
+              "size": 11012857,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c curl -fsSL -o /usr/local/bin/herdr         \"https://github.com/herdrdev/herdr/releases/download/v${HERDR_VERSION}/herdr-linux-x86_64\"     && chmod 0755 /usr/local/bin/herdr     && herdr --version # buildkit"
+            },
+            {
+              "digest": "sha256:6055a96a24099a79a08c1d7dac00520baac3f94c5aa7c64d92f1c7031e4f2d44",
+              "size": 20021222,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c curl -fsSL -o /tmp/rex.pkg.tar.zst         \"https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex-${REX_VERSION}-1-x86_64.pkg.tar.zst\"     && pacman -Sy --noconfirm     && pacman -U --noconfirm /tmp/rex.pkg.tar.zst     && rm -f /tmp/rex.pkg.tar.zst     && pacman -Scc --noconfirm     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/*     && rex version # buildkit"
+            },
+            {
+              "digest": "sha256:68c8352c9ed8045037620856a97a06e29f418c4cde5a177bef7653caf325536e",
+              "size": 1986,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c groupadd --gid 1001 dev     && useradd --uid 1001 --gid dev --create-home --shell /usr/bin/zsh dev     && for g in video render input audio seat; do         getent group \"${g}\" > /dev/null || groupadd --system \"${g}\";        done     && usermod -aG video,render,input,audio,seat dev     && mkdir -p /workspace /run/user/1001     && chown dev:dev /workspace /run/user/1001     && chmod 700 /run/user/1001 # buildkit"
+            },
+            {
+              "digest": "sha256:1a4350fd9e1966e5a69c3e3b8f865cbb0e1fdbaa1e9797aa8c5cdf2e70c6c0f7",
+              "size": 611,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c install -d -o dev -g dev /home/dev/.config /home/dev/.config/hypr     && cat > /home/dev/.config/hypr/hyprland.conf <<'EOF'\n# Headless session for remote streaming; the output is created at runtime\n# because the headless backend starts with zero outputs.\nmonitor = HEADLESS-1, 1920x1080@60, 0x0, 1\n\nexec-once = hyprctl output create headless HEADLESS-1\nexec-once = /usr/bin/wireplumber\nexec-once = /usr/bin/sunshine\nexec-once = /usr/bin/waybar\nexec-once = /usr/bin/mako\n\ninput {\n    kb_layout = us\n    follow_mouse = 1\n}\n\ngeneral {\n    gaps_in = 4\n    gaps_out = 8\n    border_size = 2\n}\n\ndecoration {\n    rounding = 6\n}\n\nanimations {\n    enabled = false\n}\n\nmisc {\n    disable_hyprland_logo = true\n    disable_splash_rendering = true\n}\n\n$mod = SUPER\nbind = $mod, Return, exec, /usr/bin/foot\nbind = $mod, Q, killactive,\nbind = $mod, E, exec, /usr/bin/wofi --show drun\nbind = $mod, F, fullscreen,\nEOF # buildkit"
+            },
+            {
+              "digest": "sha256:12150267fef1012b347dfe2feeb7c65845860a644d8fcb83d378a2a392fe9d2c",
+              "size": 453,
+              "command": "RUN |7 SUNSHINE_VERSION=2026.914.233613 CLAUDE_CODE_VERSION=2.1.273 CODEX_VERSION=0.154.0 GEMINI_CLI_VERSION=0.60.0 OPENCODE_VERSION=1.18.31 HERDR_VERSION=0.9.5 REX_VERSION=1.0.1 /bin/bash -o pipefail -c cat > /usr/local/bin/start-desktop <<'START' && chmod 0755 /usr/local/bin/start-desktop\n#!/usr/bin/env bash\nset -euo pipefail\n\nexport XDG_RUNTIME_DIR=\"${XDG_RUNTIME_DIR:-/run/user/$(id -u)}\"\nmkdir -p \"${XDG_RUNTIME_DIR}\"\nchmod 700 \"${XDG_RUNTIME_DIR}\"\n\nif [[ ! -e /dev/dri/renderD128 ]]; then\n    echo \"FATAL: /dev/dri/renderD128 is missing.\" >&2\n    echo \"Hyprland cannot start without a DRM render node, even headless.\" >&2\n    echo \"Mount /dev/dri into the pod and set the matching supplementalGroups.\" >&2\n    exit 1\nfi\n\nexec Hyprland \"$@\"\nSTART # buildkit"
+            },
+            {
+              "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+              "size": 32,
+              "command": "WORKDIR /workspace"
+            }
+          ]
+        }
+      }
     }
   ],
   "description": "Arch Linux dev workstation with Hyprland streamed over Sunshine/Moonlight"

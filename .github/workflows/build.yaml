@@ -73,6 +73,7 @@ jobs:
             # yq's // treats false as absent, so compare explicitly.
             sbom=true
             [[ "$(yq '.sbom' "${metadata}")" == "false" ]] && sbom=false
+            large="$(yq '.large // false' "${metadata}")"
             merge="$(jq -c --arg image "${image}" --arg version "${version}" \
               '. + [{image: $image, version: $version}]' <<<"${merge}")"
             while read -r platform; do
@@ -84,8 +85,8 @@ jobs:
               build="$(jq -c \
                 --arg image "${image}" --arg version "${version}" --arg platform "${platform}" \
                 --arg slug "${platform//\//-}" --arg runner "${runner}" --arg test "${test_cmd}" \
-                --argjson sbom "${sbom}" \
-                '. + [{image: $image, version: $version, platform: $platform, slug: $slug, runner: $runner, test: $test, sbom: $sbom}]' \
+                --argjson sbom "${sbom}" --argjson large "${large}" \
+                '. + [{image: $image, version: $version, platform: $platform, slug: $slug, runner: $runner, test: $test, sbom: $sbom, large: $large}]' \
                 <<<"${build}")"
             done < <(yq '.platforms[]' "${metadata}")
           done
@@ -127,7 +128,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build
-        if: ${{ github.event_name == 'pull_request' }}
+        if: ${{ github.event_name == 'pull_request' && !matrix.large }}
         uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
         with:
           context: images/${{ matrix.image }}
@@ -140,13 +141,30 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.slug }}
 
       - name: Test
-        if: ${{ github.event_name == 'pull_request' && matrix.test != '' }}
+        if: ${{ github.event_name == 'pull_request' && !matrix.large && matrix.test != '' }}
         env:
           TEST_CMD: ${{ matrix.test }}
         # --entrypoint sh so the command runs regardless of the image's own
         # ENTRYPOINT; images that exec a server (code-server, node) would
         # otherwise swallow the test as extra arguments to that server.
         run: docker run --rm --entrypoint sh local/${{ matrix.image }}:test -c "${TEST_CMD}"
+
+      # Compressing a large image, loading it into docker and saving its cache takes
+      # longer than building it, so the test runs as a build stage and nothing is
+      # exported. Only main writes the cache, which PRs read anonymously.
+      - name: Build and test (large image)
+        if: ${{ github.event_name == 'pull_request' && matrix.large }}
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a # v7.3.0
+        with:
+          context: images/${{ matrix.image }}
+          target: test
+          platforms: ${{ matrix.platform }}
+          build-args: |
+            TEST_CMD=${{ matrix.test }}
+          secrets: |
+            github_token=${{ secrets.GITHUB_TOKEN }}
+          outputs: type=cacheonly
+          cache-from: type=registry,ref=ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}:buildcache-${{ matrix.slug }}
 
       - name: Build and push by digest
         id: build
@@ -162,11 +180,11 @@ jobs:
             org.opencontainers.image.version=${{ matrix.version }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
-          outputs: type=image,name=ghcr.io/${{ github.repository_owner }}/${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true
+          outputs: type=image,name=ghcr.io/${{ github.repository_owner }}/${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true${{ matrix.large && ',compression=zstd,oci-mediatypes=true' || '' }}
           provenance: mode=max
           sbom: ${{ matrix.sbom }}
-          cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.slug }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.slug }}
+          cache-from: ${{ matrix.large && format('type=registry,ref=ghcr.io/{0}/{1}:buildcache-{2}', github.repository_owner, matrix.image, matrix.slug) || format('type=gha,scope={0}-{1}', matrix.image, matrix.slug) }}
+          cache-to: ${{ matrix.large && format('type=registry,ref=ghcr.io/{0}/{1}:buildcache-{2},mode=max,compression=zstd', github.repository_owner, matrix.image, matrix.slug) || format('type=gha,mode=max,scope={0}-{1}', matrix.image, matrix.slug) }}
 
       - name: Export digest
         if: ${{ github.event_name != 'pull_request' }}

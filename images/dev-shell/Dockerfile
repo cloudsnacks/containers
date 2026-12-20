@@ -1,15 +1,7 @@
-FROM archlinux:base@sha256:63c7b061c0c001cb7ce4f8d11b63d351c23e7f97121bc5c8bd5d9f431e615d7d
+FROM archlinux:base@sha256:63c7b061c0c001cb7ce4f8d11b63d351c23e7f97121bc5c8bd5d9f431e615d7d AS image
 
-# renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.353
-# renovate: datasource=npm depName=@openai/codex
-ARG CODEX_VERSION=0.179.0
-# renovate: datasource=npm depName=@google/gemini-cli
-ARG GEMINI_CLI_VERSION=0.74.1
-# renovate: datasource=npm depName=@earendil-works/pi-coding-agent
-ARG PI_VERSION=1.10.0
-# swibrow/dotfiles commit to bake in; bump it to rebuild with newer tools.
-ARG DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06
+# Declare each ARG right above the step that uses it: changing one rebuilds every
+# RUN after its declaration, used or not.
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -41,20 +33,6 @@ RUN pacman -Sy --noconfirm archlinux-keyring \
     && rm -rf /var/cache/pacman/pkg/* /var/lib/pacman/sync/* \
     && git --version \
     && chezmoi --version
-
-# claude-code fetches its platform-native binary in postinstall, which recent
-# npm blocks by default; it is opted in explicitly rather than globally.
-RUN npm install -g --no-fund --no-audit \
-        --allow-scripts=@anthropic-ai/claude-code \
-        "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
-        "@openai/codex@${CODEX_VERSION}" \
-        "@google/gemini-cli@${GEMINI_CLI_VERSION}" \
-        "@earendil-works/pi-coding-agent@${PI_VERSION}" \
-    && npm cache clean --force \
-    && claude --version \
-    && codex --version \
-    && gemini --version \
-    && pi --version
 
 RUN groupadd --gid 1001 dev \
     && useradd --uid 1001 --gid dev --create-home --shell /usr/bin/zsh dev \
@@ -96,6 +74,9 @@ RUN --mount=type=secret,id=github_token,uid=1001 \
 
 ENV PATH=/home/dev/.local/bin:/home/dev/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
 
+# swibrow/dotfiles commit to bake in; bump it to rebuild with newer tools.
+ARG DOTFILES_REVISION=1949561f86e45bdc93aa7da2486da93463914e06
+
 # Applying the dotfiles installs every remaining tool in their mise config. The
 # branch stays checked out, so `chezmoi update` can catch up at runtime.
 RUN --mount=type=secret,id=github_token,uid=1001 \
@@ -113,6 +94,44 @@ RUN --mount=type=secret,id=github_token,uid=1001 \
     && mise exec -- go clean -modcache \
     && rm -rf ~/.cache ~/.npm
 
+USER root
+
+# renovate: datasource=npm depName=@anthropic-ai/claude-code
+ARG CLAUDE_CODE_VERSION=2.1.353
+# renovate: datasource=npm depName=@openai/codex
+ARG CODEX_VERSION=0.179.0
+# renovate: datasource=npm depName=@google/gemini-cli
+ARG GEMINI_CLI_VERSION=0.74.1
+# renovate: datasource=npm depName=@earendil-works/pi-coding-agent
+ARG PI_VERSION=1.10.0
+
+# The agents change most often, so they come last and an update rebuilds only this
+# layer. PATH skips the mise shims, which would put them in the mise node.
+# claude-code fetches its platform-native binary in postinstall, which recent
+# npm blocks by default; it is opted in explicitly rather than globally.
+RUN export PATH=/usr/local/bin:/usr/bin:/bin \
+    && npm install -g --no-fund --no-audit \
+        --allow-scripts=@anthropic-ai/claude-code \
+        "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+        "@openai/codex@${CODEX_VERSION}" \
+        "@google/gemini-cli@${GEMINI_CLI_VERSION}" \
+        "@earendil-works/pi-coding-agent@${PI_VERSION}" \
+    && npm cache clean --force \
+    && claude --version \
+    && codex --version \
+    && gemini --version \
+    && pi --version
+
+USER dev
+
 LABEL org.opencontainers.image.description="Terminal-only Arch Linux dev container with swibrow/dotfiles, their mise toolchain, and AI coding agents"
 
 CMD ["zsh"]
+
+# CI builds this stage on PRs to run the metadata `test` command without exporting
+# the image. The stage below stays last, so a default build skips it.
+FROM image AS test
+ARG TEST_CMD=true
+RUN sh -c "${TEST_CMD}"
+
+FROM image

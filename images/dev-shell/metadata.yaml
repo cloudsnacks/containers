@@ -1,9 +1,11 @@
 ---
 name: dev-shell
 description: Terminal-only Arch Linux dev container with dotfiles, a mise toolchain, and AI coding agents
-version: 1.1.0
+version: 1.1.1
 # Like dev-desktop, the SBOM exceeds BuildKit's 40 MiB attestation file limit.
 sbom: false
+# Registry cache, zstd layers, and tests in the Dockerfile's `test` stage.
+large: true
 platforms:
   # archlinux has no official arm64 image, so this image is amd64-only.
   - linux/amd64

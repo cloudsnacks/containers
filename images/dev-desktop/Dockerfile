@@ -14,8 +14,8 @@ ARG OPENCODE_VERSION=1.18.31
 # renovate: datasource=github-releases depName=herdrdev/herdr extractVersion=^v(?<version>.+)$
 ARG HERDR_VERSION=0.9.5
 # Rex publishes no GitHub releases Renovate can track; bump by hand from
-# https://pkgs.superlogical.com/rex/arch/preview/x86_64/rex.db (pacman version form).
-ARG REX_VERSION=0.1.0preview26
+# https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex.db (pacman version form).
+ARG REX_VERSION=1.0.1
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -94,7 +94,7 @@ RUN curl -fsSL -o /usr/local/bin/herdr \
 
 # The Arch package also installs the xterm-rex terminfo, which the bare binary lacks.
 RUN curl -fsSL -o /tmp/rex.pkg.tar.zst \
-        "https://pkgs.superlogical.com/rex/arch/preview/x86_64/rex-${REX_VERSION}-1-x86_64.pkg.tar.zst" \
+        "https://pkgs.superlogical.com/rex/arch/stable/x86_64/rex-${REX_VERSION}-1-x86_64.pkg.tar.zst" \
     && pacman -Sy --noconfirm \
     && pacman -U --noconfirm /tmp/rex.pkg.tar.zst \
     && rm -f /tmp/rex.pkg.tar.zst \

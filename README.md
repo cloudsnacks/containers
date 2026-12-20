@@ -12,6 +12,7 @@ Public container images for cloud work, built multi-arch and rootless with secur
 | `ghcr.io/cloudsnacks/claude-code` | Headless Claude Code agent with git-repo and agent-profile bootstrap |
 | `ghcr.io/cloudsnacks/comfyui` | ComfyUI with CUDA-enabled PyTorch for GPU image and video generation workflows (`linux/amd64` only, needs an NVIDIA GPU) |
 | `ghcr.io/cloudsnacks/dev-desktop` | Arch Linux dev workstation with Hyprland streamed over [Sunshine](https://github.com/LizardByte/Sunshine)/Moonlight, cloud tooling, and AI coding agents (`linux/amd64` only, needs `/dev/dri`) |
+| `ghcr.io/cloudsnacks/dev-shell` | Terminal-only Arch Linux dev container with [swibrow/dotfiles](https://github.com/swibrow/dotfiles), their mise toolchain, and AI coding agents (`linux/amd64` only) |
 | `ghcr.io/cloudsnacks/excalidraw-mcp` | Excalidraw MCP server rendering hand-drawn diagrams as an interactive MCP App |
 | `ghcr.io/cloudsnacks/file-credential-provider` | Kubelet image credential provider that answers with a username and password read from files (a mounted Secret), for registries that only take static credentials. `file-credential-provider install DIR` copies it into a provider directory from an init container |
 | `ghcr.io/cloudsnacks/infisical-mcp` | Infisical MCP server (secrets management over MCP) |
